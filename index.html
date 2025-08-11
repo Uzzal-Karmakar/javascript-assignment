@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Js project</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <!-- header section -->
+    <header
+      class="flex flex-col justify-center items-center shadow-xl p-5 gap-y-2 fixed top-0 left-0 right-0"
+    >
+      <h1 class="text-2xl font-bold">StayEase</h1>
+      <p>Premium Hotel Booking Platform</p>
+    </header>
+
+    <section class="bg-[rgb(253,254,255)] mt-27">
+      <!-- banner contant -->
+      <div class="flex m-auto p-5 max-w-7xl  justify-center items-center">
+        <div class="flex w-[50%]">
+          <div class=" text-center space-y-5">
+            <!-- <p>---SALE FEVER---</p> -->
+            <h1 class="text-[35px] font-bold">
+              Purchase TK 5000 or <br />
+              above to get <span class="text-[#1983e6]">20% off</span>
+            </h1>
+            <div class="flex items-center justify-center">
+              <span class="font-semibold">Use Promo Code</span>
+              <p
+                class="bg-[#2734e5] py-2 px-2 ml-2 border-[rgb(14,140,224)] text-[14px] rounded-md text-white font-semibold cursor-pointer hover:bg-transparent hover:text-gray-700 border"
+              >
+              DISCOUNT20
+              </p>
+            </div>
+          </div>
+          
+          
+        </div>
+        <!-- banner img -->
+        <div class="w-[50%]">
+            <img src="./images/04.jpg" alt="banner photo w-full" class="w-full h-[300px] object-cover rounded-lg shadow-lg" />
+          </div>
+      </div>
+    </section>
+
+    <!-- main section -->
+    <section class="flex max-w-7xl m-auto p-5 justify-center gap-x-5">
+      <!-- Card section -->
+      <section id="room-cards" class="w-[68%] h-auto">
+        <!-- catagory+searchbar -->
+        <div
+          class="flex flex-col p-10 gap-5 mb-5 bg-gray-50 shadow-md sm:grid items-center grid-cols-1 justify-center"
+        >
+          <div class="text-xl">
+            <h1 class="font-bold text-3xl">Find Your Perfect Stay</h1>
+            <p>Search and filter hotels by location and catagory</p>
+          </div>
+          <!-- input parts -->
+          <div class="flex gap-x-5 items-center">
+            <div class="p-5">
+              <p class="py-2">Search City</p>
+              <input
+                id="searchCity"
+                type="text"
+                placeholder="Enter your city"
+                class="border border-gray-500 text-center px-5 py-1 rounded-lg"
+              />
+            </div>
+            <div
+              id="input-group"
+              class="flex flex-col w-80 justify-center gap-y-2 mt-2"
+            >
+              <label for="room-category">Room Category</label>
+              <select
+                id="room-category"
+                class="border border-gray-500 text-center px- py-1.5 rounded-lg w-full"
+              >
+                <option value="">All Categories</option>
+                <option value="standard">Standard</option>
+                <option value="deluxe">Deluxe</option>
+                <option value="suite">Suite</option>
+              </select>
+            </div>
+            <!-- button part -->
+            <button
+              id="searchButton"
+              class="border py-1.5 px-8 rounded-xl bg-blue-400 text-white font-bold mt-8.5 w-48"
+            >
+              Search Rooms
+            </button>
+          </div>
+        </div>
+        <!-- search result -->
+        <div id="results" class="results-section">
+          <!-- Results will be displayed here -->
+        </div>
+        <!-- card part -->
+        <div id="EmptyRooms" class="grid grid-cols-3 gap-10">
+          <!-- first -->
+          <div id="roomOne" class="rounded-xl p-2 shadow-lg">
+            <!-- first -->
+            <div class="h-[50%] w-full">
+              <img src="images/001.jpg" alt="" class="h-full" />
+            </div>
+            <!-- card details -->
+            <div id="room-1" class="flex flex-col px-2 gap-y-3 h-[30%]">
+              <p class="flex justify-between mt-2">
+                <span
+                  class="rounded-xl bg-blue-100 font-bold text-blue-500 px-2 py-1"
+                  >Standard</span
+                >
+                <span class="font-bold text-xl">3000 tk</span>
+              </p>
+              <p class="font-bold text-xl">Sea View Standard</p>
+              <p class="text-gray-600 text-sm">Cox's Bazar</p>
+              <button
+                id="addToCart"
+                onclick="handleClick(this)"
+                class="bg-blue-600 px-2 py-1 rounded-lg w-full text-white font-bold"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- second -->
+
+          <div id="roomTwo" class="rounded-xl p-2 shadow-lg">
+            <!-- card image -->
+            <div class="h-[50%] w-full">
+              <img src="./images/01.jpg" alt="" class="h-full" />
+            </div>
+            <!-- card details -->
+            <div id="room-2" class="flex flex-col px-2 py-1 gap-y-3 h-[50%]">
+              <p class="flex justify-between mt-2">
+                <span
+                  class="rounded-xl bg-violet-100 font-bold text-violet-500 px-2 py-1"
+                  >Delux</span
+                >
+                <span class="font-bold text-xl">3000 tk</span>
+              </p>
+              <p class="font-bold text-xl">Sea View Standard</p>
+              <p class="text-gray-600 text-sm">Cox's Bazar</p>
+              <button
+                id="addToCart2"
+                onclick="handleClick(this)"
+                class="bg-blue-600 px-2 py-1 rounded-lg w-full text-white font-bold"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- third -->
+
+          <div id="roomThree" class="rounded-xl p-2 shadow-lg">
+            <!-- card image -->
+            <div class="h-[50%] w-full">
+              <img src="./images/02.jpg" alt="" class="h-full" />
+            </div>
+            <!-- card details -->
+            <div id="room-3" class="flex flex-col px-2 gap-y-3">
+              <p class="flex justify-between mt-2">
+                <span
+                  class="rounded-xl bg-yellow-50 font-bold text-yellow-500 px-2 py-1"
+                  >Suite</span
+                >
+                <span class="font-bold text-xl">3000 tk</span>
+              </p>
+              <p class="font-bold text-xl">Sea View Standard</p>
+              <p class="text-gray-600 text-sm">Cox's Bazar</p>
+              <button
+                id="addToCart3"
+                onclick="handleClick(this)"
+                class="bg-blue-600 px-2 py-1 rounded-lg w-full text-white font-bold"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- fourth -->
+          <div id="roomFour" class="rounded-xl p-2 shadow-lg">
+            <!-- card image -->
+            <div class="h-[50%] w-full">
+              <img src="./images/03.jpg" alt="" class="h-full" />
+            </div>
+            <!-- card details -->
+            <div id="room-4" class="flex flex-col px-2 gap-y-3">
+              <p class="flex justify-between mt-2">
+                <span
+                  class="rounded-xl bg-violet-100 font-bold text-violet-500 px-2 py-1"
+                  >Delux</span
+                >
+                <span class="font-bold text-xl">3000 tk</span>
+              </p>
+              <p class="font-bold text-xl">Sea View Standard</p>
+              <p class="text-gray-600 text-sm">Cox's Bazar</p>
+              <button
+                id="addToCart4"
+                onclick="handleClick(this)"
+                class="bg-blue-600 px-2 py-1 rounded-lg w-full text-white font-bold"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+          <!-- fifth -->
+          <div id="roomFive" class="rounded-xl p-2 shadow-lg">
+            <!-- card image -->
+            <div class="h-[50%] w-full">
+              <img src="./images/04.jpg" alt="" class="h-full" />
+            </div>
+            <!-- card details -->
+            <div id="room-5" class="flex flex-col px-2 gap-y-3">
+              <p class="flex justify-between mt-2">
+                <span
+                  class="rounded-xl bg-violet-100 font-bold text-violet-500 px-2 py-1"
+                  >Delux</span
+                >
+                <span class="font-bold text-xl">3000 tk</span>
+              </p>
+              <p class="font-bold text-xl">Sea View Standard</p>
+              <p class="text-gray-600 text-sm">Cox's Bazar</p>
+              <button
+                id="addToCart5"
+                onclick="handleClick(this)"
+                class="bg-blue-600 px-2 py-1 rounded-lg w-full text-white font-bold"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+          <!-- sixth -->
+          <div id="roomSix" class="rounded-xl p-2 shadow-lg">
+            <!-- card image -->
+            <div class="h-[50%] w-full">
+              <img src="./images/05.jpg" alt="" class="h-full" />
+            </div>
+            <!-- card details -->
+            <div id="room-6" class="flex flex-col px-2 gap-y-3">
+              <p class="flex justify-between mt-2">
+                <span
+                  class="rounded-xl bg-violet-100 font-bold text-violet-500 px-2 py-1"
+                  >Delux</span
+                >
+                <span class="font-bold text-xl">3000 tk</span>
+              </p>
+              <p class="font-bold text-xl">Sea View Standard</p>
+              <p class="text-gray-600 text-sm">Cox's Bazar</p>
+              <button
+                id="addToCart6"
+                onclick="handleClick(this)"
+                class="bg-blue-600 px-2 py-1 rounded-lg w-full text-white font-bold"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+          <!-- seventh -->
+          <div id="roomSeven" class="rounded-xl p-2 shadow-lg">
+            <!-- card image -->
+            <div class="h-[50%] w-full">
+              <img src="./images/05.jpg" alt="" class="h-full" />
+            </div>
+            <!-- card details -->
+            <div id="room-7" class="flex flex-col px-2 gap-y-3">
+              <p class="flex justify-between mt-2">
+                <span
+                  class="rounded-xl bg-violet-100 font-bold text-violet-500 px-2 py-1"
+                  >Delux</span
+                >
+                <span class="font-bold text-xl">3000 tk</span>
+              </p>
+              <p class="font-bold text-xl">Sea View Standard</p>
+              <p class="text-gray-600 text-sm">Cox's Bazar</p>
+              <button
+                id="addToCart7"
+                onclick="handleClick(this)"
+                class="bg-blue-600 px-2 py-1 rounded-lg w-full text-white font-bold"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+          <!-- eighth -->
+          <div id="roomEight" class="rounded-xl p-2 shadow-lg">
+            <!-- card image -->
+            <div class="h-[50%] w-full">
+              <img src="./images/06.jpg" alt="" class="h-full" />
+            </div>
+            <!-- card details -->
+            <div id="room-8" class="flex flex-col px-2 gap-y-3">
+              <p class="flex justify-between mt-2">
+                <span
+                  class="rounded-xl bg-violet-100 font-bold text-violet-500 px-2 py-1"
+                  >Delux</span
+                >
+                <span class="font-bold text-xl">3000 tk</span>
+              </p>
+              <p class="font-bold text-xl">Sea View Standard</p>
+              <p class="text-gray-600 text-sm">Cox's Bazar</p>
+              <button
+                id="addToCart8"
+                onclick="handleClick(this)"
+                class="bg-blue-600 px-2 py-1 rounded-lg w-full text-white font-bold"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+          <!-- nineth -->
+          <div id="roomNine" class="rounded-xl p-2 shadow-lg">
+            <!-- card image -->
+            <div class="h-[50%] w-full">
+              <img src="./images/04.jpg" alt="" class="h-full" />
+            </div>
+            <!-- card details -->
+            <div id="room-9" class="flex flex-col px-2 gap-y-3">
+              <p class="flex justify-between mt-2">
+                <span
+                  class="rounded-xl bg-violet-100 font-bold text-violet-500 px-2 py-1"
+                  >Delux</span
+                >
+                <span class="font-bold text-xl">3000 tk</span>
+              </p>
+              <p class="font-bold text-xl">Sea View Standard</p>
+              <p class="text-gray-600 text-sm">Cox's Bazar</p>
+              <button
+                id="addToCart9"
+                onclick="handleClick(this)"
+                class="bg-blue-600 px-2 py-1 rounded-lg w-full text-white font-bold"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- booking section -->
+      <section class="w-[27%] h-[50%] shadow-2xl p-5 rounded-lg">
+        <div class="gap-x-5 flex justify-between p-5">
+          <h1 class="text-xl">Selected Rooms</h1>
+          <p
+            class="flex gap-x-1 items-center bg-blue-100 font-bold px-2 rounded-lg text-blue-500"
+          >
+            <span id="items">0</span> items
+          </p>
+        </div>
+        <div id="selected-rooms"></div>
+        <div class="w-full bg-gray-400 mt-3 mb-4 h-0.5"></div>
+
+        <div id="room-image">
+          <!-- here add an image -->
+          <div
+            id="room-data"
+            class="flex flex-col justify-center items-center h-50"
+          >
+            <div
+              class="h-15 w-15 bg-gray-300 rounded-full flex justify-center items-center font-bold mb-5"
+            >
+              Image
+            </div>
+            <p class="text-lg">No rooms selected yet</p>
+            <p class="text-sm">Browse rooms above to get started</p>
+          </div>
+        </div>
+
+        <div id="promo-code">
+          <div><h2>Promo Code(Optional)</h2></div>
+          <div class="flex mt-4">
+            <input
+              id="inputCoupone"
+              type="text"
+              placeholder="Coupone code"
+              class="py-2 px-2 outline-none border border-gray-400 rounded-l-lg w-[75%]"
+            />
+            <button
+              id="applyBtn"
+              class="text-[14px] px-4 border bg-[rgb(13,152,216)] py-2 border-[#7ca3f8] text-white rounded-r-lg cursor-pointer hover:bg-transparent hover:text-gray-700 font-semibold"
+            >
+              Apply
+            </button>
+          </div>
+        </div>
+
+        <div class="w-full bg-gray-400 mt-3 mb-4 h-0.5"></div>
+
+        <p class="flex justify-between p-3">
+          <span class="font-bold text-lg">Total:</span
+          ><span id="totalPriceNumber" class="text-blue-600 font-bold"
+            >0.00 tk</span
+          >
+        </p>
+
+        <p id="discount-container" class="flex justify-between p-3">
+          <span class="font-bold">Discount :</span
+          ><span id="discount" class="text-green-500 font-bold">0%</span>
+        </p>
+        
+        <p class="flex justify-between p-3"><span class="font-bold text-lg">Discount Price:</span><span id="discountedTotal" class="text-blue-600 font-bold">0.00 tk</span></p>
+
+        <button
+          id="proceedToBooking"
+          class="bg-blue-600 px-2 py-2 rounded-lg w-full text-white font-bold"
+        >
+          proceed to booking
+        </button>
+      </section>
+    </section>
+
+    <section class="hidden">
+      <div
+        id="alertbox"
+        class="text-center p-10 mt-10 gap-y-2 flex flex-col justify-center items-center"
+      >
+        <h1 class="font-bold text-yellow-600 text-2xl">Congratulations !</h1>
+        <p class="text-lg from-neutral-200">Your booking has been confirmed!</p>
+        <p class="text-lg from-neutral-200">We hope you enjoy your stay!</p>
+        <p class="text-lg from-neutral-200">If you have any questions, feel free to contact us.</p>
+        <p class="text-lg from-neutral-200">Thank you for choosing our service.</p>
+      </div>
+    </section>
+    `
+
+    <script src="./script.js"></script>
+  
+  </body>
+</html>
